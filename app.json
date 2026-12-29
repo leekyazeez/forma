@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "Forma",
+    "slug": "forma-body-fat",
+    "version": "1.0.0",
+    "scheme": "forma",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": { "NSFaceIDUsageDescription": "Allow $(PRODUCT_NAME) to use Face ID to protect your body fat measurements and progress photos." },
+      "bundleIdentifier": "app.forma.bodyfat"
+    },
+    "android": {
+      "package": "app.forma.bodyfat",
+      "allowBackup": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-notifications", { "enableRemoteNotifications": false, "defaultChannel": "reminders" }],
+      "./plugins/privacy-cover.cjs",
+      ["expo-local-authentication", { "faceIDPermission": "Allow $(PRODUCT_NAME) to use Face ID to protect your body fat measurements and progress photos." }],
+      "expo-sqlite",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F5F8F5",
+          "dark": { "backgroundColor": "#0B1716" }
+        }
+      ],
+      "expo-sharing",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose a progress photo to keep privately in Forma.",
+          "cameraPermission": "Allow $(PRODUCT_NAME) to use the camera to take private progress photos.",
+          "microphonePermission": false
+        }
+      ],
+      ["expo-camera", {
+        "cameraPermission": "Allow $(PRODUCT_NAME) to use the camera to take private progress photos.",
+        "microphonePermission": false,
+        "recordAudioAndroid": false
+      }],
+      "./plugins/private-storage.cjs"
+    ]
+  }
+}

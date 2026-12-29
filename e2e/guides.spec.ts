@@ -1,0 +1,34 @@
+import { test, expect } from "@playwright/test";
+
+test("configure Forma, finish the tour and replay both guides without resetting the profile",async({page})=>{
+  const tap = (name:string)=>page.getByRole("button",{name,exact:true}).click({timeout:45000});
+  const field = (name:string)=>page.getByRole("textbox",{name,exact:true});
+  await page.goto("/");
+  await tap("Next");
+  await field("Initials").fill("ax");
+  await field("Height (cm)").fill("180");
+  await field("Weight (kg)").fill("76");
+  await tap("Next");
+  await field("Body fat target (%) · optional").fill("21");
+  await page.getByRole("radio",{name:"4",exact:true}).click();
+  await tap("Next");
+  await tap("Back");
+  await expect(field("Body fat target (%) · optional")).toHaveValue("21");
+  await tap("Next");
+  await tap("Finish & Start Tour");
+  await tap("Next");
+  await tap("Back");
+  for(let i=0;i<4;i++)await tap("Next");
+  await tap("Done");
+  await page.reload();
+  await tap("Open menu");
+  await tap("Setup Guide & Tour");
+  await tap("Take App Tour");
+  await tap("Skip");
+  await page.goto("/settings");
+  await tap("Replay Setup Guide");
+  await tap("Next");
+  await expect(field("Initials")).toHaveValue("AX");
+  await expect(field("Weight (kg)")).toHaveValue("76");
+  await tap("Skip");
+});

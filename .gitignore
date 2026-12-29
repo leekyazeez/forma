@@ -1,0 +1,12 @@
+node_modules/
+dist/
+work/
+coverage/
+*.tsbuildinfo
+.expo/
+expo-env.d.ts
+web-build/
+ios/
+android/
+*.log
+native-build/

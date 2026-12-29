@@ -1,0 +1,20 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "allowImportingTsExtensions": true,
+    "types": [
+      "react"
+    ]
+  },
+  "include": [
+    "app",
+    "mobile",
+    "src",
+    "e2e",
+    "playwright.config.ts"
+  ]
+}
